@@ -19,7 +19,7 @@ class Setup {
             string exe = Path.Combine(root, "NODAL Workspace.exe");
             if (Directory.Exists(root) || (!test && Registry.CurrentUser.OpenSubKey(RegistryPath) != null))
                 throw new Exception("Alpha already installed. Uninstall it first. Your local data will be retained.");
-            if (!test && MessageBox.Show("Install NODAL Workspace 0.1.0-alpha for this Windows user?\n\n" +
+            if (!test && MessageBox.Show("Install NODAL Workspace 0.2.0-alpha for this Windows user?\n\n" +
                 "The existing NODAL installation is separate. Voice assets are optional.", Product,
                 MessageBoxButtons.OKCancel) != DialogResult.OK) return 2;
             string stage = Path.Combine(Path.GetDirectoryName(root), ".nw-" + Guid.NewGuid().ToString("N").Substring(0, 10));
@@ -53,7 +53,7 @@ class Setup {
                 shortcut.Save();
                 using (var k = Registry.CurrentUser.CreateSubKey(RegistryPath)) {
                     k.SetValue("DisplayName", Product);
-                    k.SetValue("DisplayVersion", "0.1.0-alpha");
+                    k.SetValue("DisplayVersion", "0.2.0-alpha");
                     k.SetValue("Publisher", "NODAL");
                     k.SetValue("InstallLocation", root);
                     k.SetValue("DisplayIcon", exe);

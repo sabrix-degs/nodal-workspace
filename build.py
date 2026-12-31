@@ -9,7 +9,7 @@ import os
 import zipfile
 
 src = Path(__file__).resolve().parent
-build = src.parent / "build"
+build = src.parent / "build-v02"
 base = Path(sys.base_prefix)
 site = Path(sys.prefix) / "Lib/site-packages"
 target = build / "payload"
@@ -51,12 +51,12 @@ if "--package" not in sys.argv:
             license_name = "optional upstream GPT4All runtime (MIT project, see upstream notices for backends)"
         entries.append((pkg.name, pkg.version, license_name.replace("\n", " ") or "See upstream notices"))
     (src / "requirements-build.txt").write_text("".join(f"{n}=={v}\n" for n,v,_ in entries), encoding="utf-8")
-    (src / "docs/dependencies.md").write_text("# Runtime inventory\n\n" +
+    (build / "dependencies.md").write_text("# Runtime inventory\n\n" +
         "\n".join(f"- {n} {v} — {lic}" for n,v,lic in entries) + "\n", encoding="utf-8")
     print("Runtime prepared")
 else:
     for f in src.glob("*.py"):
-        if f.name != "build.py":
+        if f.name not in ("build.py", "test_link.py"):
             shutil.copy2(f, app)
     for f in (src / "docs").glob("*.md"):
         shutil.copy2(f, target)
@@ -73,7 +73,7 @@ else:
         for f in sorted(target.rglob("*")):
             if f.is_file():
                 z.write(f, f.relative_to(target).as_posix())
-    setup = build / "NODAL-Workspace-0.1.0-alpha-Setup.exe"
+    setup = build / "NODAL-Workspace-0.2.0-alpha-Setup.exe"
     compile_cs("Setup.cs", setup, "/resource:"+str(archive)+",Payload")
     with setup.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()

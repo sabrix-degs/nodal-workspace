@@ -143,7 +143,7 @@ class Dashboard:
     def __init__(self):
         self.identity = initialize()
         self.root = TkinterDnD.Tk()
-        self.root.title("NODAL Workspace • 0.1.0 alpha")
+        self.root.title("NODAL Workspace • 0.2.0 alpha")
         self.root.geometry("990x665")
         self.root.minsize(850, 560)
         self.root.configure(bg="#101b26")
@@ -285,6 +285,8 @@ class Dashboard:
         for section in ("Devices", "Intelligence", "Files and Clipboard", "Displays and Input", "Activity", "Settings"):
             frame = self.sections[section]
             if section == "Devices":
+                from link_ui import LinkPanel
+                self.link_panel = LinkPanel(self, frame)
                 self.device_info = ttk.Label(frame, justify="left")
                 self.device_info.pack(anchor="w")
                 ttk.Label(frame, textvariable=self.manager_status).pack(anchor="w")
@@ -717,6 +719,7 @@ class Dashboard:
             for job in self.compute_panel.scheduler.jobs.values():
                 if not job.done.is_set():
                     job.cancel()
+        self.link_panel.link.close()
         self.root.after_cancel(self.tick_job)
         self.release()
         if self.reverse:

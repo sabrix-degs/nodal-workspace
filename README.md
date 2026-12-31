@@ -1,4 +1,4 @@
-# NODAL Workspace 0.1.0-alpha
+# NODAL Workspace 0.2.0-alpha
 
 Private Windows x64 engineering preview. The desktop app runs locally without a Python installation, Codex or a separate service launcher. Each Windows profile has an independent identity. The existing Linux v10 agent is the optional remote endpoint.
 
@@ -13,13 +13,14 @@ Download the installer and its adjacent SHA-256 file from the private release. C
 | Intelligence | English and Hinglish commands. Local speech and Qwen require an explicit download. Cloud requests are optional. |
 | Files, Clipboard, Displays and Input | Require a manually authorized v10 Linux endpoint. Clipboard sync starts off. |
 | Boot, reverse input, GPU exchange | Experimental. Boot requires separate boot media and configuration. |
-| Windows peer pairing | Planned for NODAL Link. Two independent Windows installations cannot pair in this build. |
+| Windows peer pairing | Experimental NODAL Link in Devices. See the pairing guide for scope and test status. |
 
 The legacy route names Acer and HP denote the local Windows worker and the Linux peer respectively. A fresh install contains no peer address, keys, previous jobs, models or OS images.
 
 ## Documentation
 
 - [Installation and build](docs/installation.md)
+- [Link setup, updates, limitations](docs/link.md)
 - [Architecture and Link boundary](docs/architecture.md)
 - [Security](SECURITY.md)
 - [Runtime inventory and licenses](docs/dependencies.md)

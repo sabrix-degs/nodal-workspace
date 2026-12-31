@@ -51,3 +51,11 @@
 - uvicorn 0.58.0 — BSD-3-Clause
 
 Python 3.12.10 uses the PSF license. Tcl/Tk and TkDND use permissive BSD-style terms. PortAudio uses the MIT license. The included Python packages retain their distribution metadata and bundled notices. The Windows framework, optional OpenSSH client, NVIDIA drivers and SAPI are system prerequisites. Blender is GPL and external. FFmpeg licensing depends on the external build. PyAV and GPT4All wheels are opt-in downloads. The separate Whisper and Qwen models use their upstream terms. The optional assets are verified against the hashes in optional.py. No model files, PyAV, GPT4All or FFmpeg executables are shipped. The dependency inventory includes build-only and external packages.
+
+## Link
+
+- noiseprotocol 0.3.1 — MIT
+- cryptography 51.0.1 — Apache-2.0 or BSD-3-Clause
+- ifaddr 0.2.0 — MIT
+- zeroconf 0.154.1 — LGPL-2.1-or-later. The external package is replaceable in the runtime directory. See https://github.com/python-zeroconf/python-zeroconf and https://pypi.org/project/zeroconf/0.154.1/ for the source and license.
+- Microsoft DPAPI is provided by Windows.

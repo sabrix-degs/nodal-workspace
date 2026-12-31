@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-alpha
+
+- Add experimental Windows peer discovery, Noise XX authentication, DPAPI trust controls, capability exchange, manual file and text clipboard sending and remote CPU tiles.
+- Add browser-based private release access and retained-data rollback instructions.
+- Preserve v10 SSH integration. See docs/link.md for unverified features.
+
 ## 0.1.0-alpha
 
 - Package the v10-compatible Windows Workspace, Compute worker, assistant, file transfer, clipboard, video, input, monitoring and optional boot services.
