@@ -1,0 +1,10 @@
+*
+!/.gitignore
+!/*.cs
+!/*.py
+!/*.md
+!/requirements-build.txt
+!/docs/
+!/docs/*.md
+!/agents/
+!/agents/*.py
